@@ -70,7 +70,7 @@ class UnselectableRowWidget(urwid.AttrMap):
         return self.columns.contents
 
     def render(self, size, focus=False):
-        for w in self.columns.widget_list:
+        for w, _ in self.columns.contents:
             if hasattr(w, "set_map"):
                 w.set_map('focus' if focus else 'normal')
         return urwid.AttrMap.render(self, size, focus)

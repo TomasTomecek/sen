@@ -204,7 +204,7 @@ class ContainerInfoView(WidgetBase, View):
     @property
     def focused_docker_object(self):
         try:
-            return self.focus.columns.widget_list[0].docker_image
+            return self.focus.columns.contents[0][0].docker_image
         except AttributeError:
             return None
 

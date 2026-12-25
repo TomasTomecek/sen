@@ -50,10 +50,10 @@ class ImageInfoWidget(WidgetBase, View):
     def focused_docker_object(self):
         # TODO: enable removing image names
         try:
-            return self.focus.columns.widget_list[0].docker_container
+            return self.focus.columns.contents[0][0].docker_container
         except AttributeError:
             try:
-                return self.focus.columns.widget_list[0].docker_image
+                return self.focus.columns.contents[0][0].docker_image
             except AttributeError:
                 return None
 

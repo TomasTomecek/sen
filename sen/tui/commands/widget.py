@@ -69,7 +69,7 @@ class NavigateUpwardsCommand(SameThreadCommand):
             self.ui.notify_message("This movement is not available.", level="error")
             return
         try:
-            self.buffer.widget.set_focus(self.buffer.widget.get_focus()[1] - 10)
+            self.buffer.widget.set_focus(self.buffer.widget.body.get_focus()[1] - 10)
         except IndexError:
             self.buffer.widget.set_focus(0)
         self.buffer.widget.reload_widget()
@@ -86,7 +86,7 @@ class NavigateDownwardsCommand(SameThreadCommand):
             self.ui.notify_message("This movement is not available.", level="error")
             return
         try:
-            self.buffer.widget.set_focus(self.buffer.widget.get_focus()[1] + 10)
+            self.buffer.widget.set_focus(self.buffer.widget.body.get_focus()[1] + 10)
         except IndexError:
             self.buffer.widget.set_focus(len(self.buffer.widget.body) - 1)
         self.buffer.widget.reload_widget()
