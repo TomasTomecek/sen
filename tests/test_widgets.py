@@ -4,11 +4,13 @@ from itertools import chain
 
 import pytest
 from flexmock import flexmock
-from urwid.listbox import SimpleListWalker
+from urwid import Filler, SimpleListWalker, SolidFill, Text
 
+from sen.tui.commands.widget import NavigateDownwardsCommand
 from sen.tui.widgets.list.base import WidgetBase
 from sen.tui.widgets.list.common import ScrollableListBox, AsyncScrollableListBox
 from sen.tui.widgets.list.util import ResponsiveRowWidget
+from sen.tui.widgets.util import ThreadSafeFrame
 from sen.tui.widgets.table import ResponsiveTable, assemble_rows
 from .utils import get_random_text_widget
 from .constants import SCREEN_WIDTH, SCREEN_HEIGHT
@@ -98,7 +100,7 @@ def test_table_random_data():
     text = [bytes().join([t for at, cs, t in ln]) for ln in canvas.content()]
     logging.info("%r", text)
     assert len(text) == 20
-    assert text[0].startswith(rows[0].original_widget.widget_list[0].text.encode("utf-8"))
+    assert text[0].startswith(rows[0].original_widget.contents[0][0].text.encode("utf-8"))
 
 
 def test_table_empty():
@@ -122,3 +124,20 @@ def test_assemble_rows_long_text():
     first_col, second_col = text[0].split(b" ", 1)
     assert first_col == rows[0][0].text.encode("utf-8")
     assert rows[0][1].text.encode("utf-8").startswith(second_col)
+
+
+def test_thread_safe_frame():
+    frame = ThreadSafeFrame(SolidFill())
+    frame.set_header(Text("header"))
+    frame.set_body(Filler(Text("body")))
+    frame.set_footer(Text("footer"))
+    text = b"".join(frame.render((10, 3)).text)
+    assert text.split() == [b"header", b"body", b"footer"]
+
+
+def test_navigate_downwards():
+    widget = ScrollableListBox(MockUI(), "\n".join(str(x) for x in range(30)))
+    widget.set_focus(0)
+    command = NavigateDownwardsCommand(ui=MockUI(), buffer=flexmock(widget=widget))
+    command.run()
+    assert widget.focus_position == 10

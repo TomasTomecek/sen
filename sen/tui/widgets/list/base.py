@@ -132,4 +132,4 @@ class WidgetBase(urwid.ListBox):
 
     @property
     def focused_docker_object(self):
-        return self.get_focus()[0].docker_object
+        return self.body.get_focus()[0].docker_object

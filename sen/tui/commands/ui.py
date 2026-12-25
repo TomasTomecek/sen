@@ -142,7 +142,7 @@ def run_command_callback(ui, docker_object, edit_widget, text_input):
         inp = inp.replace("\n", "")
         # first restore statusbar and then run the command
         ui.prompt_bar = None
-        ui.set_focus("body")
+        ui.focus_position = "body"
         try:
             ui.run_command(inp, docker_object=docker_object)
         except NoSuchCommand as ex:
@@ -182,7 +182,7 @@ class PromptCommand(SameThreadCommand):
         self.ui.prompt_bar = urwid.AttrMap(edit, "main_list_dg")
 
         self.ui.reload_footer()
-        self.ui.set_focus("footer")
+        self.ui.focus_position = "footer"
 
         urwid.connect_signal(editpart, "change", run_command_callback,
                              user_args=[self.ui, self.docker_object])

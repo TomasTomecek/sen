@@ -269,7 +269,7 @@ class InspectBuffer(Buffer):
     def process_realtime_event(self, event):
         if event.get("id", None) == self.docker_object.object_id:
             self.ui.notify_message("Docker object changed, refreshing.")
-            focus = self.widget.get_focus()[1]
+            focus = self.widget.body.get_focus()[1]
             self.widget.set_text(self.docker_object.display_inspect())
             self.widget.set_focus(focus)
 

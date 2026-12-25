@@ -70,15 +70,15 @@ class ThreadSafeFrame(urwid.Frame):
 
     def set_body(self, body):
         with self.update_lock:
-            return super().set_body(body=body)
+            self.body = body
 
     def set_footer(self, footer):
         with self.update_lock:
-            return super().set_footer(footer=footer)
+            self.footer = footer
 
     def set_header(self, header):
         with self.update_lock:
-            return super().set_header(header=header)
+            self.header = header
 
     def render(self, size, focus=False):
         with self.update_lock:
